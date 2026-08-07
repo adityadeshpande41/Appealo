@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Appealo"
+description = "A polished healthcare appeals workspace that helps clinical and authorization teams review payer denials, verify source evidence, and prepare defensible appeal letters."
+version = "1.0.0"
+id = "artifacts/appealo"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19353
+
+[services.development]
+run = "pnpm --filter @workspace/appealo run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/appealo", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/appealo/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19353"
+BASE_PATH = "/"

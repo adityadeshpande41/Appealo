@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --font-sans: var(--app-font-sans);
+  --font-mono: var(--app-font-mono);
+  --font-serif: var(--app-font-serif);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --background: 192 29% 96%;
+  --foreground: 202 37% 21%;
+  --border: 191 25% 87%;
+  --input: 190 25% 82%;
+  --ring: 183 57% 39%;
+  --card: 40 43% 99%;
+  --card-foreground: 202 37% 21%;
+  --primary: 183 58% 35%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 194 39% 92%;
+  --secondary-foreground: 202 37% 21%;
+  --muted: 192 25% 92%;
+  --muted-foreground: 199 18% 47%;
+  --accent: 31 58% 56%;
+  --accent-foreground: 202 37% 21%;
+  --destructive: 5 63% 48%;
+  --destructive-foreground: 0 0% 100%;
+  --app-font-sans: 'DM Sans', sans-serif;
+  --app-font-serif: 'Instrument Serif', Georgia, serif;
+  --app-font-mono: 'DM Mono', monospace;
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: 202 37% 13%;
+  --foreground: 192 29% 96%;
+  --border: 202 24% 25%;
+  --input: 202 24% 30%;
+  --card: 202 31% 17%;
+  --card-foreground: 192 29% 96%;
+  --primary: 183 57% 58%;
+  --primary-foreground: 202 37% 13%;
+  --secondary: 202 24% 25%;
+  --secondary-foreground: 192 29% 96%;
+  --muted: 202 24% 23%;
+  --muted-foreground: 192 15% 67%;
+  --accent: 31 65% 63%;
+  --accent-foreground: 202 37% 13%;
+  --ring: 183 57% 58%;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply font-sans antialiased bg-background text-foreground; }
+  button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: hsl(var(--primary) / 0.16); color: hsl(var(--foreground)); }
+}
+
+@layer utilities {
+  .appealo-dots {
+    background-image: radial-gradient(hsl(183 48% 64% / 0.52) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .appealo-noise::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .025;
+    z-index: 40;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+  }
+  .focus-ring:focus-visible { @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background; }
+}
