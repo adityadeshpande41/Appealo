@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #17324a;
+  --background: #f5f9fc;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5d5dc;
+  border-radius: 3px;
+}
+
+/* Prose overrides for appeal letter */
+.prose-appeal {
+  @apply text-sm leading-7 text-gray-700;
+}
+.prose-appeal h1 {
+  @apply text-lg font-bold text-gray-900;
+}
+.prose-appeal h2 {
+  @apply text-base font-semibold text-gray-800 mt-4;
+}
+.prose-appeal strong {
+  @apply font-semibold text-gray-800;
+}
