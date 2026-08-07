@@ -19,9 +19,11 @@ import {
   ChevronDown,
   ChevronRight,
   Pencil,
+  Eye,
 } from "lucide-react";
 import type { PolicyAnalysis, CaseAnalysis, AnalysisResult, AppealDraft, CriterionAnalysis, DenialRebuttal } from "@/schemas";
 import { friendlySectionLabel } from "@/lib/helpers";
+import { LetterPreview } from "./letter-preview";
 
 // ─── Props ────────────────────────────────────────────────────────────────────
 
@@ -338,6 +340,7 @@ function AppealSection({
   const [editing, setEditing] = useState(false);
   const [editText, setEditText] = useState("");
   const [copied, setCopied] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const letterText = editing ? editText : (appeal?.fullText ?? "");
 
@@ -403,7 +406,10 @@ function AppealSection({
       {appeal && (
         <div className="mt-2 space-y-2">
           <p className="text-xs text-gray-500">{appeal.summary}</p>
-          <div className="flex gap-1">
+          <div className="flex flex-wrap gap-1">
+            <button onClick={() => setPreviewOpen(true)} className="rounded border border-brand-200 bg-brand-50 px-2 py-1 text-[10px] font-medium text-brand-700 hover:bg-brand-100">
+              <Eye size={10} className="inline mr-1" />Preview
+            </button>
             <button onClick={handleEdit} className="rounded border border-gray-200 px-2 py-1 text-[10px] text-gray-600 hover:bg-gray-50">
               <Pencil size={10} className="inline mr-1" />{editing ? "Done" : "Edit"}
             </button>
@@ -429,6 +435,16 @@ function AppealSection({
             </div>
           )}
         </div>
+      )}
+
+      {/* Full-page letter preview modal */}
+      {appeal && (
+        <LetterPreview
+          open={previewOpen}
+          onClose={() => setPreviewOpen(false)}
+          fullText={editing ? editText : appeal.fullText}
+          authorizationNumber={caseData.metadata.authorizationNumber}
+        />
       )}
     </div>
   );
